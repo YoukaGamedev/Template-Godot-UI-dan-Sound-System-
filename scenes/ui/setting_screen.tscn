@@ -1,0 +1,183 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxx566q3w65t5"]
+
+[ext_resource type="Script" uid="uid://cs745b2bvigux" path="res://scripts/mainmenu/setting_screen.gd" id="1_t5i0i"]
+[ext_resource type="Theme" uid="uid://dtiu0n6l6wa7q" path="res://resources/themes/TextTitleMainMenu.tres" id="2_tbsuo"]
+[ext_resource type="Theme" uid="uid://wxeagwbylfk8" path="res://resources/themes/PanelMenu.tres" id="2_y1a2p"]
+[ext_resource type="Theme" uid="uid://bua3uskfuhoxg" path="res://resources/themes/TextSettingScreen.tres" id="2_yd0ta"]
+[ext_resource type="Theme" uid="uid://comarm1qqck5x" path="res://resources/themes/HsliderSettingScreen.tres" id="3_8lfex"]
+[ext_resource type="Script" uid="uid://cni8ok2i7slng" path="res://scripts/mainmenu/h_slider_sound.gd" id="4_g8ctb"]
+[ext_resource type="Theme" uid="uid://ckahaaabo44s0" path="res://resources/themes/ButtonMainMenu.tres" id="8_05ik7"]
+[ext_resource type="Script" uid="uid://cx80olrjyot7p" path="res://scripts/mainmenu/button_sound.gd" id="9_xd43g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8soek"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+
+[node name="SettingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t5i0i")
+
+[node name="Margin" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8soek")
+
+[node name="BG" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -487.0
+offset_top = -264.0
+offset_right = 494.0
+offset_bottom = 268.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_y1a2p")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.0
+offset_top = 103.0
+offset_right = 62.0
+offset_bottom = 135.0
+grow_horizontal = 2
+theme = ExtResource("2_tbsuo")
+text = "Music Settings"
+
+[node name="Options" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -421.0
+offset_top = -197.0
+offset_right = 426.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Music" type="VBoxContainer" parent="Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Options/Music"]
+layout_mode = 2
+theme = ExtResource("2_yd0ta")
+text = "Music"
+
+[node name="HSlider" type="HSlider" parent="Options/Music"]
+layout_mode = 2
+theme = ExtResource("3_8lfex")
+tick_count = 10
+ticks_position = 3
+script = ExtResource("4_g8ctb")
+
+[node name="SFX" type="VBoxContainer" parent="Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Options/SFX"]
+layout_mode = 2
+theme = ExtResource("2_yd0ta")
+text = "Sound Effect"
+
+[node name="HSlider" type="HSlider" parent="Options/SFX"]
+layout_mode = 2
+theme = ExtResource("3_8lfex")
+tick_count = 10
+ticks_position = 3
+script = ExtResource("4_g8ctb")
+
+[node name="UISound" type="VBoxContainer" parent="Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Options/UISound"]
+layout_mode = 2
+theme = ExtResource("2_yd0ta")
+text = "UI Sound"
+
+[node name="HSlider" type="HSlider" parent="Options/UISound"]
+layout_mode = 2
+theme = ExtResource("3_8lfex")
+tick_count = 10
+ticks_position = 3
+script = ExtResource("4_g8ctb")
+
+[node name="Ambient" type="VBoxContainer" parent="Options"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Options/Ambient"]
+layout_mode = 2
+theme = ExtResource("2_yd0ta")
+text = "Ambient"
+
+[node name="HSlider" type="HSlider" parent="Options/Ambient"]
+layout_mode = 2
+theme = ExtResource("3_8lfex")
+tick_count = 10
+ticks_position = 3
+script = ExtResource("4_g8ctb")
+
+[node name="ToOtherSettings" type="HBoxContainer" parent="Options"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="KeyConfig" type="Button" parent="Options/ToOtherSettings"]
+layout_mode = 2
+theme = ExtResource("8_05ik7")
+text = "Key Bindings"
+script = ExtResource("9_xd43g")
+
+[node name="VideoSettings" type="Button" parent="Options/ToOtherSettings"]
+layout_mode = 2
+theme = ExtResource("8_05ik7")
+text = "Video Settings"
+script = ExtResource("9_xd43g")
+
+[node name="BackToMenu" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = 207.0
+offset_right = 58.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("8_05ik7")
+text = "Back to Menu"
+script = ExtResource("9_xd43g")
